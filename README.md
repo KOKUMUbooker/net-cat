@@ -47,6 +47,7 @@ net-cat/
 │   │   ├── client.go # ReadLoop
 │   │   ├── chat.go # AddClient, RemoveClient ,Broadcast
 │   │   └── message.go # FormatMessage
+│   │   └── conn-handlers.go # promptUserForName, GetValidUserName, CheckNameExists, SendMsgHistoryToNewConn
 │   │
 │   └── utils/
 │       └── welcome-ascii.go

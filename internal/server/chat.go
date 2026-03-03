@@ -27,3 +27,24 @@ func (s *Server) RemoveClient(name string) {
 
 func (s *Server) Broadcast(msg Message) {
 }
+
+// Broadcast message to all connected clients except the specified one
+func (s *Server) BroadcastExcept(msg Message, excluded string) {
+	s.Mu.Lock()
+	defer s.Mu.Unlock()
+
+	if len(msg.Content) == 0 { // Don't broadcast empty messages
+		return
+	}
+
+	for _, c := range s.Clients {
+		if c.name == excluded {
+			continue
+		}
+
+		c.conn.Write([]byte(msg.FormatMessage()))
+	}
+
+	// Add new message to server
+	s.Messages = append(s.Messages, msg)
+}
