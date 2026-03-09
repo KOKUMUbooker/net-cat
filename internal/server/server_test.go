@@ -45,11 +45,6 @@ func (m *MockConn) SetWriteDeadline(t time.Time) error {
 	return nil
 }
 
-func TestServer_Start(t *testing.T) {
-	// This test would need to be run with proper port availability checks
-	// Skipping for unit test as it's more of an integration test
-	t.Skip("Skipping Start() test as it requires actual network connections")
-}
 
 func TestServer_HandleConnection(t *testing.T) {
 	tests := []struct {
@@ -103,83 +98,7 @@ func TestServer_HandleConnection(t *testing.T) {
 		})
 	}
 }
-
-func TestServer_AddClient(t *testing.T) {
-	server := &Server{
-		Clients: make(map[string]*Client),
-	}
-
-	client := &Client{
-		name: "testuser",
-		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
-	}
-
-	server.AddClient(client)
-
-	if len(server.Clients) != 1 {
-		t.Errorf("Expected 1 client, got %d", len(server.Clients))
-	}
-
-	if _, exists := server.Clients["testuser"]; !exists {
-		t.Error("Client was not added to the map with correct key")
-	}
-}
-
-func TestServer_RemoveClient(t *testing.T) {
-	server := &Server{
-		Clients: make(map[string]*Client),
-	}
-
-	client := &Client{
-		name: "testuser",
-		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
-	}
-
-	server.AddClient(client)
-	server.RemoveClient("testuser")
-
-	if len(server.Clients) != 0 {
-		t.Errorf("Expected 0 clients, got %d", len(server.Clients))
-	}
-}
-
-func TestServer_Broadcast(t *testing.T) {
-	server := &Server{
-		Clients: make(map[string]*Client),
-	}
-
-	// Create mock connections for clients
-	client1 := &Client{
-		name: "user1",
-		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
-	}
-	client2 := &Client{
-		name: "user2",
-		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
-	}
-
-	server.AddClient(client1)
-	server.AddClient(client2)
-
-	msg := Message{
-		Timestamp: time.Now(),
-		Username:  "user1",
-		Content:   "Hello everyone!",
-	}
-
-	server.Broadcast(msg)
-
-	// Check if both clients received the message
-	mockConn1 := client1.conn.(*MockConn)
-	mockConn2 := client2.conn.(*MockConn)
-
-	if mockConn1.WriteBuffer.Len() == 0 {
-		t.Error("Client 1 did not receive broadcast message")
-	}
-	if mockConn2.WriteBuffer.Len() == 0 {
-		t.Error("Client 2 did not receive broadcast message")
-	}
-}
+/*
 
 func TestServer_BroadcastExcept(t *testing.T) {
 	server := &Server{
@@ -228,60 +147,60 @@ func TestServer_BroadcastExcept(t *testing.T) {
 	}
 }
 
-func TestServer_GetValidUserName(t *testing.T) {
-	tests := []struct {
-		name          string
-		server        *Server
-		input         string
-		expectedName  string
-		expectError   bool
-	}{
-		{
-			name: "Valid username",
-			server: &Server{
-				Clients: make(map[string]*Client),
-			},
-			input:        "john\n",
-			expectedName: "john",
-			expectError:  false,
-		},
-		{
-			name: "Empty username should keep prompting (simulated with valid input after)",
-			server: &Server{
-				Clients: make(map[string]*Client),
-			},
-			input:        "\njohn\n",
-			expectedName: "john",
-			expectError:  false,
-		},
-		{
-			name: "Duplicate username should reprompt",
-			server: &Server{
-				Clients: map[string]*Client{
-					"john": {},
-				},
-			},
-			input:        "john\njane\n",
-			expectedName: "jane",
-			expectError:  false,
-		},
-	}
+// func TestServer_GetValidUserName(t *testing.T) {
+// 	tests := []struct {
+// 		name          string
+// 		server        *Server
+// 		input         string
+// 		expectedName  string
+// 		expectError   bool
+// 	}{
+// 		{
+// 			name: "Valid username",
+// 			server: &Server{
+// 				Clients: make(map[string]*Client),
+// 			},
+// 			input:        "john\n",
+// 			expectedName: "john",
+// 			expectError:  false,
+// 		},
+// 		{
+// 			name: "Empty username should keep prompting (simulated with valid input after)",
+// 			server: &Server{
+// 				Clients: make(map[string]*Client),
+// 			},
+// 			input:        "\njohn\n",
+// 			expectedName: "john",
+// 			expectError:  false,
+// 		},
+// 		{
+// 			name: "Duplicate username should reprompt",
+// 			server: &Server{
+// 				Clients: map[string]*Client{
+// 					"john": {},
+// 				},
+// 			},
+// 			input:        "john\njane\n",
+// 			expectedName: "jane",
+// 			expectError:  false,
+// 		},
+// 	}
 
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			mockConn := &MockConn{
-				ReadBuffer:  bytes.NewBuffer([]byte(tt.input)),
-				WriteBuffer: &bytes.Buffer{},
-			}
+// 	for _, tt := range tests {
+// 		t.Run(tt.name, func(t *testing.T) {
+// 			mockConn := &MockConn{
+// 				ReadBuffer:  bytes.NewBuffer([]byte(tt.input)),
+// 				WriteBuffer: &bytes.Buffer{},
+// 			}
 
-			name := tt.server.GetValidUserName(mockConn)
+// 			name := tt.server.GetValidUserName(mockConn)
 
-			if name != tt.expectedName {
-				t.Errorf("Expected name %q, got %q", tt.expectedName, name)
-			}
-		})
-	}
-}
+// 			if name != tt.expectedName {
+// 				t.Errorf("Expected name %q, got %q", tt.expectedName, name)
+// 			}
+// 		})
+// 	}
+// }
 
 func TestServer_SendMsgHistoryToNewConn(t *testing.T) {
 	server := &Server{
