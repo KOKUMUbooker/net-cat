@@ -2,7 +2,6 @@ package utils
 
 import (
 	"errors"
-	"os"
 	"strings"
 )
 
@@ -13,9 +12,7 @@ const defaultPort = "8989"
 // - No args        -> return default port (8989)
 // - One arg        -> validate numeric port
 // - More than one  -> return usage error
-func ParseArgs() (string, error) {
-	args := os.Args[1:]
-
+func ParseArgs(args []string) (string, error) {
 	// No port provided → use default
 	if len(args) == 0 {
 		return defaultPort, nil
