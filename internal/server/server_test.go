@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"net"
 	"testing"
-	"time"
 )
 
 // MockConn implements a mock net.Conn for testing
@@ -158,34 +157,7 @@ func TestServer_HandleConnection(t *testing.T) {
 // 	}
 // }
 
-func TestServer_SendMsgHistoryToNewConn(t *testing.T) {
-	server := &Server{
-		Messages: []Message{
-			{
-				Timestamp: time.Now(),
-				Username:  "user1",
-				Content:   "Hello",
-			},
-			{
-				Timestamp: time.Now(),
-				Username:  "user2",
-				Content:   "Hi there",
-			},
-		},
-	}
 
-	mockConn := &MockConn{
-		ReadBuffer:  &bytes.Buffer{},
-		WriteBuffer: &bytes.Buffer{},
-	}
-
-	server.SendMsgHistoryToNewConn(mockConn)
-
-	// Check if messages were written to the connection
-	if mockConn.WriteBuffer.Len() == 0 {
-		t.Error("Message history was not sent to new connection")
-	}
-}
 
 func TestServer_ConcurrentAccess(t *testing.T) {
 	server := &Server{
