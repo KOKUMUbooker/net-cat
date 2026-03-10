@@ -6,45 +6,6 @@ import (
 	"testing"
 )
 
-// MockConn implements a mock net.Conn for testing
-/*type MockConn struct {
-	ReadBuffer  *bytes.Buffer
-	WriteBuffer *bytes.Buffer
-}
-
-func (m *MockConn) Read(b []byte) (n int, err error) {
-	return m.ReadBuffer.Read(b)
-}
-
-func (m *MockConn) Write(b []byte) (n int, err error) {
-	return m.WriteBuffer.Write(b)
-}
-
-func (m *MockConn) Close() error {
-	return nil
-}
-
-func (m *MockConn) LocalAddr() net.Addr {
-	return &net.TCPAddr{}
-}
-
-func (m *MockConn) RemoteAddr() net.Addr {
-	return &net.TCPAddr{}
-}
-
-func (m *MockConn) SetDeadline(t time.Time) error {
-	return nil
-}
-
-func (m *MockConn) SetReadDeadline(t time.Time) error {
-	return nil
-}
-
-func (m *MockConn) SetWriteDeadline(t time.Time) error {
-	return nil
-}
-*/
-
 func TestServer_HandleConnection(t *testing.T) {
 	tests := []struct {
 		name          string
@@ -97,66 +58,6 @@ func TestServer_HandleConnection(t *testing.T) {
 		})
 	}
 }
-
-/*
-
-
- */
-
-// func TestServer_GetValidUserName(t *testing.T) {
-// 	tests := []struct {
-// 		name          string
-// 		server        *Server
-// 		input         string
-// 		expectedName  string
-// 		expectError   bool
-// 	}{
-// 		{
-// 			name: "Valid username",
-// 			server: &Server{
-// 				Clients: make(map[string]*Client),
-// 			},
-// 			input:        "john\n",
-// 			expectedName: "john",
-// 			expectError:  false,
-// 		},
-// 		{
-// 			name: "Empty username should keep prompting (simulated with valid input after)",
-// 			server: &Server{
-// 				Clients: make(map[string]*Client),
-// 			},
-// 			input:        "\njohn\n",
-// 			expectedName: "john",
-// 			expectError:  false,
-// 		},
-// 		{
-// 			name: "Duplicate username should reprompt",
-// 			server: &Server{
-// 				Clients: map[string]*Client{
-// 					"john": {},
-// 				},
-// 			},
-// 			input:        "john\njane\n",
-// 			expectedName: "jane",
-// 			expectError:  false,
-// 		},
-// 	}
-
-// 	for _, tt := range tests {
-// 		t.Run(tt.name, func(t *testing.T) {
-// 			mockConn := &MockConn{
-// 				ReadBuffer:  bytes.NewBuffer([]byte(tt.input)),
-// 				WriteBuffer: &bytes.Buffer{},
-// 			}
-
-// 			name := tt.server.GetValidUserName(mockConn)
-
-// 			if name != tt.expectedName {
-// 				t.Errorf("Expected name %q, got %q", tt.expectedName, name)
-// 			}
-// 		})
-// 	}
-// }
 
 func TestServer_ConcurrentAccess(t *testing.T) {
 	server := &Server{

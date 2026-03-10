@@ -143,7 +143,7 @@ func TestCheckNameExists(t *testing.T) {
 				Mu:      sync.Mutex{},
 			}
 
-			result := server.CheckNameExists(&tt.checkName)
+			result := server.CheckNameExists(&tt.checkName, nil)
 
 			if result != tt.expected {
 				t.Errorf("CheckNameExists(%q) = %v, want %v. %s",
