@@ -47,11 +47,11 @@ func (m *MockConn) SetWriteDeadline(t time.Time) error {
 
 func TestServer_HandleConnection(t *testing.T) {
 	tests := []struct {
-		name           string
-		server         *Server
-		setupMock      func() net.Conn
-		expectClosed   bool
-		expectMessage  string
+		name          string
+		server        *Server
+		setupMock     func() net.Conn
+		expectClosed  bool
+		expectMessage string
 	}{
 		{
 			name: "Reject connection when max clients reached",
@@ -97,10 +97,11 @@ func TestServer_HandleConnection(t *testing.T) {
 		})
 	}
 }
+
 /*
 
 
-	*/
+ */
 
 // func TestServer_GetValidUserName(t *testing.T) {
 // 	tests := []struct {
@@ -156,8 +157,6 @@ func TestServer_HandleConnection(t *testing.T) {
 // 		})
 // 	}
 // }
-
-
 
 func TestServer_ConcurrentAccess(t *testing.T) {
 	server := &Server{

@@ -16,13 +16,13 @@ type Server struct {
 }
 
 func (s *Server) Start(port string) error {
-	listener, err:= net.Listen("tcp", ":"+port)
+	listener, err := net.Listen("tcp", ":"+port)
 
 	if err != nil {
 		return err
 	}
 
-	fmt.Println("Listening on the port :",port)
+	fmt.Println("Listening on the port :", port)
 	for {
 		conn, _ := listener.Accept()
 		fmt.Println(conn.RemoteAddr().String(), " has connected")
@@ -44,18 +44,18 @@ func (s *Server) Start(port string) error {
 // - Handle client disconnection properly.
 func (s *Server) HandleConnection(conn net.Conn) {
 	if len(s.Clients) == s.MaxClients {
-		msg := fmt.Sprintf("Max number of connections(%v) reached\n",s.MaxClients)
-		conn.Write([]byte(msg));
+		msg := fmt.Sprintf("Max number of connections(%v) reached\n", s.MaxClients)
+		conn.Write([]byte(msg))
 		conn.Close()
 		return
 	}
 
 	// Display linux logo & prompt user for valid user name
-	conn.Write([]byte(utils.WelcomeMessage));
-	name := s.GetValidUserName(conn);
+	conn.Write([]byte(utils.WelcomeMessage))
+	name := s.GetValidUserName(conn)
 
 	// Create client
-	newClient := &Client {
+	newClient := &Client{
 		name: name,
 		conn: conn,
 	}
@@ -68,12 +68,12 @@ func (s *Server) HandleConnection(conn net.Conn) {
 
 	// Broadcast new join message to all
 	newJoinMsg := Message{
-		Timestamp : time.Now(),
-		Username: "SYSTEM",
-		Content: name + " has joined",
+		Timestamp: time.Now(),
+		Username:  "SYSTEM",
+		Content:   name + " has joined",
 	}
 	s.BroadcastExcept(newJoinMsg, name)
-	
+
 	// Start client read loop
 	go newClient.ReadLoop(s)
 }

@@ -6,8 +6,8 @@ import (
 	"net"
 )
 
-func promptUserForName(name *string,conn net.Conn) {
-	conn.Write([]byte("[ENTER YOUR NAME]: "));
+func promptUserForName(name *string, conn net.Conn) {
+	conn.Write([]byte("[ENTER YOUR NAME]: "))
 
 	scanner := bufio.NewScanner(conn)
 
@@ -16,14 +16,14 @@ func promptUserForName(name *string,conn net.Conn) {
 		return
 	}
 
-	*name = scanner.Text();
+	*name = scanner.Text()
 }
 
 func (s *Server) GetValidUserName(conn net.Conn) string {
 	name := ""
 	promptUserForName(&name, conn)
 
-	for len(name) == 0 || s.CheckNameExists(&name){
+	for len(name) == 0 || s.CheckNameExists(&name) {
 		promptUserForName(&name, conn)
 	}
 
@@ -36,8 +36,8 @@ func (s *Server) CheckNameExists(name *string) bool {
 
 	for _, c := range s.Clients {
 		if c.name == *name {
-			 fmt.Println("The name ", name, " is already taken")
-			 return true
+			fmt.Println("The name ", name, " is already taken")
+			return true
 		}
 	}
 
@@ -47,7 +47,7 @@ func (s *Server) CheckNameExists(name *string) bool {
 func (s *Server) SendMsgHistoryToNewConn(conn net.Conn) {
 	s.Mu.Lock()
 	defer s.Mu.Unlock()
-	
+
 	for _, msg := range s.Messages {
 		conn.Write([]byte(msg.FormatMessage()))
 	}

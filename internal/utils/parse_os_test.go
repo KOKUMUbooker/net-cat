@@ -2,8 +2,8 @@ package utils
 
 import (
 	"errors"
-	"testing"
 	"fmt"
+	"testing"
 )
 
 func TestParseArgs(t *testing.T) {
@@ -145,7 +145,7 @@ func TestParseArgsEdgeCases(t *testing.T) {
 	t.Run("Nil slice", func(t *testing.T) {
 		var nilSlice []string
 		port, err := ParseArgs(nilSlice)
-		
+
 		if err != nil {
 			t.Errorf("ParseArgs() with nil slice returned error: %v", err)
 		}
@@ -161,9 +161,9 @@ func TestParseArgsEdgeCases(t *testing.T) {
 			largePort[i] = '9'
 		}
 		args := []string{string(largePort)}
-		
+
 		port, err := ParseArgs(args)
-		
+
 		if err != nil {
 			t.Errorf("ParseArgs() with large port returned error: %v", err)
 		}
@@ -179,7 +179,7 @@ func TestParseArgsEdgeCases(t *testing.T) {
 		for _, digit := range unicodeDigits {
 			args := []string{digit}
 			port, err := ParseArgs(args)
-			
+
 			if err == nil {
 				t.Errorf("ParseArgs() with Unicode digit %q should return error, got port %v", digit, port)
 			}
@@ -200,11 +200,11 @@ func TestParseArgsEdgeCases(t *testing.T) {
 			{"\n8080\t", "8080"},
 			{" \t 8080 \n\t ", "8080"},
 		}
-		
+
 		for _, test := range inputs {
 			args := []string{test.input}
 			port, err := ParseArgs(args)
-			
+
 			if err != nil {
 				t.Errorf("ParseArgs() with input %q returned error: %v", test.input, err)
 			}
@@ -233,7 +233,7 @@ func TestParseArgsPortValidation(t *testing.T) {
 		t.Run("Valid port digits: "+port, func(t *testing.T) {
 			args := []string{port}
 			result, err := ParseArgs(args)
-			
+
 			if err != nil {
 				t.Errorf("ParseArgs() with port %q returned error: %v", port, err)
 			}
@@ -245,8 +245,8 @@ func TestParseArgsPortValidation(t *testing.T) {
 
 	// Test invalid port formats (should fail digit check)
 	invalidPorts := []struct {
-		port     string
-		reason   string
+		port   string
+		reason string
 	}{
 		{"80.80", "contains decimal point"},
 		{"80,80", "contains comma"},
@@ -265,9 +265,9 @@ func TestParseArgsPortValidation(t *testing.T) {
 		t.Run("Invalid port: "+test.port, func(t *testing.T) {
 			args := []string{test.port}
 			port, err := ParseArgs(args)
-			
+
 			if err == nil {
-				t.Errorf("ParseArgs() with %q (%s) should return error, got port %v", 
+				t.Errorf("ParseArgs() with %q (%s) should return error, got port %v",
 					test.port, test.reason, port)
 			}
 			if err != nil && err.Error() != "[USAGE]: ./TCPChat $port" {
@@ -307,7 +307,7 @@ func TestParseArgsErrorMessages(t *testing.T) {
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			_, err := ParseArgs(tt.args)
-			
+
 			if err == nil {
 				t.Errorf("ParseArgs() expected error, got nil")
 			} else if err.Error() != tt.expectedError {

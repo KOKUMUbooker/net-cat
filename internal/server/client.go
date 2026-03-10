@@ -19,10 +19,10 @@ type Client struct {
 // - Append to server history (protected by mutex)
 // - Broadcast message to all clients
 // - If connection error:
-//     - Remove client from server
-//     - Broadcast leave message
-//     - Close connection
-//     - Exit loop
+//   - Remove client from server
+//   - Broadcast leave message
+//   - Close connection
+//   - Exit loop
 func (c *Client) ReadLoop(s *Server) {
 	defer func() {
 		// If loop exits, client is disconnecting

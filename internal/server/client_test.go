@@ -9,7 +9,6 @@ import (
 	"time"
 )
 
-
 type TestClient struct {
 	*Client
 	MockConn *MockConn
@@ -28,8 +27,6 @@ func NewTestClient(name string) *TestClient {
 		MockConn: mockConn,
 	}
 }
-
-
 
 func TestReadLoop_ClientDisconnect(t *testing.T) {
 	// Setup server with multiple clients
@@ -92,6 +89,3 @@ func TestReadLoop_ClientDisconnect(t *testing.T) {
 	}
 	server.Mu.Unlock()
 }
-
-
-

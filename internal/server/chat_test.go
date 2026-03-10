@@ -1,25 +1,25 @@
 package server
 
 import (
-	"testing"
-	"net"
 	"bytes"
+	"net"
+	"testing"
 	"time"
 	//"sync"
-	
 )
 
-/*type Server struct {
-	Clients    map[string]*Client
-	Messages   []Message
-	Mu         sync.Mutex
-	MaxClients int
-}
+/*
+	type Server struct {
+		Clients    map[string]*Client
+		Messages   []Message
+		Mu         sync.Mutex
+		MaxClients int
+	}
 
-type Client struct {
-	name string
-	conn net.Conn
-}
+	type Client struct {
+		name string
+		conn net.Conn
+	}
 */
 type MockConn struct {
 	ReadBuffer  *bytes.Buffer
@@ -64,7 +64,6 @@ func (m *MockConn) SetReadDeadline(t time.Time) error {
 func (m *MockConn) SetWriteDeadline(t time.Time) error {
 	return nil
 }
-
 
 func TestAddClient(t *testing.T) {
 	server := &Server{
