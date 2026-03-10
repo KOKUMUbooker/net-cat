@@ -2,8 +2,8 @@ package server
 
 import (
 	"bufio"
-	"fmt"
 	"net"
+	"strings"
 )
 
 func promptUserForName(name *string, conn net.Conn) {
@@ -23,20 +23,22 @@ func (s *Server) GetValidUserName(conn net.Conn) string {
 	name := ""
 	promptUserForName(&name, conn)
 
-	for len(name) == 0 || s.CheckNameExists(&name) {
+	for len(name) == 0 || s.CheckNameExists(&name,conn) {
 		promptUserForName(&name, conn)
 	}
 
 	return name
 }
 
-func (s *Server) CheckNameExists(name *string) bool {
+func (s *Server) CheckNameExists(name *string, conn net.Conn) bool {
 	s.Mu.Lock()
 	defer s.Mu.Unlock()
 
 	for _, c := range s.Clients {
-		if c.name == *name {
-			fmt.Println("The name ", name, " is already taken")
+		if strings.Trim(c.name," ") == strings.Trim(*name," ") {
+			if conn != nil { // Test pass it as nil
+				conn.Write([]byte("The name " + *name + " is already taken\n"))
+			}
 			return true
 		}
 	}
