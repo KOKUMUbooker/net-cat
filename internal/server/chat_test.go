@@ -24,6 +24,7 @@ type Client struct {
 type MockConn struct {
 	ReadBuffer  *bytes.Buffer
 	WriteBuffer *bytes.Buffer
+	CloseCalled bool
 }
 
 //type Message struct {
