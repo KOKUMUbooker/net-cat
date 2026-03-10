@@ -9,7 +9,7 @@ import (
 
 func main() {
 	//  CLI parsing logic
-	port, err :=  utils.ParseArgs(os.Args[1:]);
+	port, err := utils.ParseArgs(os.Args[1:])
 	if err != nil {
 		fmt.Println(err.Error())
 		return

@@ -1,29 +1,26 @@
 package server
 
-
 import (
-	
+	"bytes"
 	"sync"
 	"testing"
 	"time"
-	"bytes"
 )
-
 
 func TestCheckNameExists(t *testing.T) {
 	tests := []struct {
-		name          string
-		clients       map[string]*Client
-		checkName     string
-		expected      bool
-		description   string
+		name        string
+		clients     map[string]*Client
+		checkName   string
+		expected    bool
+		description string
 	}{
 		{
-			name:          "Empty server",
-			clients:       map[string]*Client{},
-			checkName:     "john",
-			expected:      false,
-			description:   "Should return false when server has no clients",
+			name:        "Empty server",
+			clients:     map[string]*Client{},
+			checkName:   "john",
+			expected:    false,
+			description: "Should return false when server has no clients",
 		},
 		{
 			name: "Name exists in single client server",
@@ -33,9 +30,9 @@ func TestCheckNameExists(t *testing.T) {
 					conn: &MockConn{},
 				},
 			},
-			checkName:     "john",
-			expected:      true,
-			description:   "Should return true when name exists in single client",
+			checkName:   "john",
+			expected:    true,
+			description: "Should return true when name exists in single client",
 		},
 		{
 			name: "Name exists in multi-client server",
@@ -53,9 +50,9 @@ func TestCheckNameExists(t *testing.T) {
 					conn: &MockConn{},
 				},
 			},
-			checkName:     "bob",
-			expected:      true,
-			description:   "Should return true when name exists among multiple clients",
+			checkName:   "bob",
+			expected:    true,
+			description: "Should return true when name exists among multiple clients",
 		},
 		{
 			name: "Name doesn't exist in multi-client server",
@@ -73,9 +70,9 @@ func TestCheckNameExists(t *testing.T) {
 					conn: &MockConn{},
 				},
 			},
-			checkName:     "david",
-			expected:      false,
-			description:   "Should return false when name doesn't exist",
+			checkName:   "david",
+			expected:    false,
+			description: "Should return false when name doesn't exist",
 		},
 		{
 			name: "Case sensitivity - different case",
@@ -85,9 +82,9 @@ func TestCheckNameExists(t *testing.T) {
 					conn: &MockConn{},
 				},
 			},
-			checkName:     "JOHN",
-			expected:      false,
-			description:   "Should be case sensitive - 'JOHN' ≠ 'john'",
+			checkName:   "JOHN",
+			expected:    false,
+			description: "Should be case sensitive - 'JOHN' ≠ 'john'",
 		},
 		{
 			name: "Name with spaces",
@@ -97,9 +94,9 @@ func TestCheckNameExists(t *testing.T) {
 					conn: &MockConn{},
 				},
 			},
-			checkName:     "john doe",
-			expected:      true,
-			description:   "Should handle names with spaces",
+			checkName:   "john doe",
+			expected:    true,
+			description: "Should handle names with spaces",
 		},
 		{
 			name: "Name with special characters",
@@ -109,9 +106,9 @@ func TestCheckNameExists(t *testing.T) {
 					conn: &MockConn{},
 				},
 			},
-			checkName:     "user@123",
-			expected:      true,
-			description:   "Should handle names with special characters",
+			checkName:   "user@123",
+			expected:    true,
+			description: "Should handle names with special characters",
 		},
 		{
 			name: "Empty string name",
@@ -121,9 +118,9 @@ func TestCheckNameExists(t *testing.T) {
 					conn: &MockConn{},
 				},
 			},
-			checkName:     "",
-			expected:      true,
-			description:   "Should handle empty string names",
+			checkName:   "",
+			expected:    true,
+			description: "Should handle empty string names",
 		},
 		{
 			name: "Check against nil pointer string",
@@ -133,9 +130,9 @@ func TestCheckNameExists(t *testing.T) {
 					conn: &MockConn{},
 				},
 			},
-			checkName:     "",
-			expected:      false,
-			description:   "Should handle checking empty string against existing names",
+			checkName:   "",
+			expected:    false,
+			description: "Should handle checking empty string against existing names",
 		},
 	}
 
@@ -149,13 +146,12 @@ func TestCheckNameExists(t *testing.T) {
 			result := server.CheckNameExists(&tt.checkName)
 
 			if result != tt.expected {
-				t.Errorf("CheckNameExists(%q) = %v, want %v. %s", 
+				t.Errorf("CheckNameExists(%q) = %v, want %v. %s",
 					tt.checkName, result, tt.expected, tt.description)
 			}
 		})
 	}
 }
-
 
 func TestServer_SendMsgHistoryToNewConn(t *testing.T) {
 	server := &Server{
@@ -185,6 +181,3 @@ func TestServer_SendMsgHistoryToNewConn(t *testing.T) {
 		t.Error("Message history was not sent to new connection")
 	}
 }
-
-
-
