@@ -5,11 +5,11 @@ import (
 	"net"
 	"bytes"
 	"time"
-	"sync"
+	//"sync"
 	
 )
 
-type Server struct {
+/*type Server struct {
 	Clients    map[string]*Client
 	Messages   []Message
 	Mu         sync.Mutex
@@ -20,17 +20,17 @@ type Client struct {
 	name string
 	conn net.Conn
 }
-
+*/
 type MockConn struct {
 	ReadBuffer  *bytes.Buffer
 	WriteBuffer *bytes.Buffer
 }
 
-type Message struct {
-	Timestamp time.Time
-	Username  string
-	Content   string
-}
+//type Message struct {
+//	Timestamp time.Time
+//	Username  string
+//	Content   string
+//}
 
 func (m *MockConn) Read(b []byte) (n int, err error) {
 	return m.ReadBuffer.Read(b)
@@ -75,7 +75,7 @@ func TestAddClient(t *testing.T) {
 		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
 	}
 
-	AddClient(client)
+	server.AddClient(client)
 
 	if len(server.Clients) != 1 {
 		t.Errorf("Expected 1 client, got %d", len(server.Clients))
@@ -96,8 +96,8 @@ func TestRemoveClient(t *testing.T) {
 		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
 	}
 
-	AddClient(client)
-	RemoveClient("testuser")
+	server.AddClient(client)
+	server.RemoveClient("testuser")
 
 	if len(server.Clients) != 0 {
 		t.Errorf("Expected 0 clients, got %d", len(server.Clients))
@@ -119,8 +119,8 @@ func TestBroadcast(t *testing.T) {
 		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
 	}
 
-	AddClient(client1)
-	AddClient(client2)
+	server.AddClient(client1)
+	server.AddClient(client2)
 
 	msg := Message{
 		Timestamp: time.Now(),
@@ -128,7 +128,7 @@ func TestBroadcast(t *testing.T) {
 		Content:   "Hello everyone!",
 	}
 
-	Broadcast(msg)
+	server.Broadcast(msg)
 
 	// Check if both clients received the message
 	mockConn1 := client1.conn.(*MockConn)
@@ -139,5 +139,52 @@ func TestBroadcast(t *testing.T) {
 	}
 	if mockConn2.WriteBuffer.Len() == 0 {
 		t.Error("Client 2 did not receive broadcast message")
+	}
+}
+
+func TestServer_BroadcastExcept(t *testing.T) {
+	server := &Server{
+		Clients: make(map[string]*Client),
+	}
+
+	// Create mock connections for clients
+	client1 := &Client{
+		name: "user1",
+		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
+	}
+	client2 := &Client{
+		name: "user2",
+		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
+	}
+	client3 := &Client{
+		name: "user3",
+		conn: &MockConn{WriteBuffer: &bytes.Buffer{}},
+	}
+
+	server.AddClient(client1)
+	server.AddClient(client2)
+	server.AddClient(client3)
+
+	msg := Message{
+		Timestamp: time.Now(),
+		Username:  "SYSTEM",
+		Content:   "user2 has joined",
+	}
+
+	server.BroadcastExcept(msg, "user2")
+
+	// Check if only user2 didn't receive the message
+	mockConn1 := client1.conn.(*MockConn)
+	mockConn2 := client2.conn.(*MockConn)
+	mockConn3 := client3.conn.(*MockConn)
+
+	if mockConn1.WriteBuffer.Len() == 0 {
+		t.Error("Client 1 did not receive broadcast message")
+	}
+	if mockConn2.WriteBuffer.Len() != 0 {
+		t.Error("Client 2 received message but should have been excluded")
+	}
+	if mockConn3.WriteBuffer.Len() == 0 {
+		t.Error("Client 3 did not receive broadcast message")
 	}
 }
