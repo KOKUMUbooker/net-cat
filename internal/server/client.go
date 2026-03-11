@@ -60,11 +60,6 @@ func (c *Client) ReadLoop(s *Server) {
 			Content:   text,
 		}
 
-		// Append to history
-		s.Mu.Lock()
-		s.Messages = append(s.Messages, msg)
-		s.Mu.Unlock()
-
 		// Broadcast to all clients
 		s.Broadcast(msg)
 	}
