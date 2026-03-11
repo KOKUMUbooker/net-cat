@@ -37,11 +37,6 @@ func (c *Client) ReadLoop(s *Server) {
 			Content:   c.name + " has left our chat...",
 		}
 
-		// Save to history
-		s.Mu.Lock()
-		s.Messages = append(s.Messages, leaveMsg)
-		s.Mu.Unlock()
-
 		// Broadcast to remaining clients
 		s.Broadcast(leaveMsg)
 
