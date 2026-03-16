@@ -43,12 +43,15 @@ func (s *Server) Start(port string) error {
 // - Start client's ReadLoop in goroutine.
 // - Handle client disconnection properly.
 func (s *Server) HandleConnection(conn net.Conn) {
+	s.Mu.Lock()
 	if len(s.Clients) == s.MaxClients {
 		msg := fmt.Sprintf("Max number of connections(%v) reached\n", s.MaxClients)
 		conn.Write([]byte(msg))
+		s.Mu.Unlock()
 		conn.Close()
 		return
 	}
+	s.Mu.Unlock()
 
 	// Display linux logo & prompt user for valid user name
 	conn.Write([]byte(utils.WelcomeMessage))
