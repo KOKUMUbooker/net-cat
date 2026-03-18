@@ -61,7 +61,7 @@ func (c *Client) ReadLoop(s *Server) {
 		}
 
 		// Broadcast to all clients
-		s.Broadcast(msg)
+		s.BroadcastExcept(msg,c.name)
 	}
 
 	// On reaching here → scanner stopped (disconnect or error)
