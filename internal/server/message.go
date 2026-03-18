@@ -19,6 +19,6 @@ func (m *Message) FormatMessage() string {
 		"[%s][%s]:%s",
 		m.Timestamp.Format("2006-01-02 15:04:05"),
 		m.Username,
-		m.Content,
+		" " + m.Content,
 	) + "\n"
 }
