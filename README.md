@@ -4,7 +4,9 @@ A NetCat-inspired TCP group chat server written in Go.
 
 This project recreates the behavior of the `nc` command in server mode using a client-server architecture. The server supports multiple concurrent TCP clients, enforces connection limits, maintains message history, and broadcasts join/leave events.
 
----
+## Project preview
+
+<img src="readme-assets/net-cat-demo-screenshot.png">
 
 ## Features
 
@@ -26,8 +28,6 @@ This project recreates the behavior of the `nc` command in server mode using a c
   - Goroutines
   - `sync.Mutex`
 
----
-
 ## Architecture
 
 The project follows a clean, modular structure with two binaries:
@@ -38,7 +38,7 @@ net-cat/
 ├── cmd/
 │   ├── server/
 │   │   └── main.go
-│   └── client/ # NOTE - Will be a later implementation
+│   └── client/ # TODO - Will be a later implementation
 │       └── main.go
 │
 ├── internal/
@@ -84,6 +84,18 @@ net-cat/
 1. RemoveClient
 2. Broadcast leave message
 3. Close connection
+
+## To build project
+
+```bash
+ go build -o TCPChat cmd/server/main.go
+```
+
+## To run all tests
+
+```bash
+go test ./...
+```
 
 ## To start project TCP server
 
@@ -134,5 +146,3 @@ _)      \.___.,|     .'
 
 - Name must not be empty.
 - If server is full (10 clients), connection is rejected.
-
----
